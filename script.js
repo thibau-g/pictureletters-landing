@@ -1061,3 +1061,128 @@ function initScrollHint() {
 }
 
 initScrollHint();
+
+function initGalleryCaptions() {
+  const cards = [...document.querySelectorAll('.gallery-card')];
+  if (!cards.length) {
+    return;
+  }
+
+  const hoverable = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  function syncTitleSize(item) {
+    const title = item.querySelector('.gallery-title');
+    if (!title) {
+      return;
+    }
+
+    item.style.setProperty('--gallery-title-size', `${title.offsetHeight}px`);
+  }
+
+  function renderCard(card) {
+    const open = card.classList.contains('is-pinned') || card.classList.contains('is-hover');
+    card.classList.toggle('is-open', open);
+    card.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  function closeCard(card) {
+    card.classList.remove('is-pinned', 'is-hover');
+    renderCard(card);
+  }
+
+  const titleObserver = new ResizeObserver((entries) => {
+    entries.forEach((entry) => {
+      const item = entry.target.closest('.gallery-item');
+      if (item) {
+        syncTitleSize(item);
+      }
+    });
+  });
+
+  cards.forEach((card) => {
+    const item = card.closest('.gallery-item');
+    if (!item) {
+      return;
+    }
+
+    syncTitleSize(item);
+    const title = item.querySelector('.gallery-title');
+    if (title) {
+      titleObserver.observe(title);
+    }
+
+    if (hoverable) {
+      card.addEventListener('pointerenter', (event) => {
+        if (event.pointerType === 'touch') {
+          return;
+        }
+
+        card.classList.add('is-hover');
+        renderCard(card);
+      });
+
+      card.addEventListener('pointerleave', () => {
+        card.classList.remove('is-hover');
+        renderCard(card);
+      });
+    }
+
+    card.addEventListener('focus', () => {
+      if (!card.matches(':focus-visible')) {
+        return;
+      }
+
+      card.classList.add('is-hover');
+      renderCard(card);
+    });
+
+    card.addEventListener('blur', () => {
+      card.classList.remove('is-hover');
+      renderCard(card);
+    });
+
+    card.addEventListener('click', () => {
+      const pinned = !card.classList.contains('is-pinned');
+
+      if (pinned) {
+        cards.forEach((other) => {
+          if (other !== card) {
+            closeCard(other);
+          }
+        });
+        card.classList.add('is-pinned');
+      } else {
+        card.classList.remove('is-pinned', 'is-hover');
+      }
+
+      renderCard(card);
+    });
+  });
+
+  document.addEventListener('click', (event) => {
+    if (event.target.closest('.gallery-card')) {
+      return;
+    }
+
+    cards.forEach(closeCard);
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') {
+      return;
+    }
+
+    cards.forEach(closeCard);
+  });
+
+  document.fonts?.ready.then(() => {
+    cards.forEach((card) => {
+      const item = card.closest('.gallery-item');
+      if (item) {
+        syncTitleSize(item);
+      }
+    });
+  });
+}
+
+initGalleryCaptions();

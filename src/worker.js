@@ -3,24 +3,26 @@ import {
   resolveReferral,
   withReferralQuery,
 } from '../referral.js';
+import { catalogueStatus, loadCatalogue, renderCatalogue } from './catalogue.js';
 
 export default {
   async fetch(request, env) {
     const assetResponse = await env.ASSETS.fetch(request);
 
     try {
-      return applyReferral(request, assetResponse);
+      return await decorateHtml(request, assetResponse);
     } catch {
       return assetResponse;
     }
   },
 };
 
-function applyReferral(request, assetResponse) {
+async function decorateHtml(request, assetResponse) {
   const url = new URL(request.url);
   const contentType = assetResponse.headers.get('content-type') || '';
+  const isHtml = request.method === 'GET' && contentType.includes('text/html');
 
-  if (request.method !== 'GET' || !contentType.includes('text/html')) {
+  if (!isHtml) {
     return assetResponse;
   }
 
@@ -28,6 +30,7 @@ function applyReferral(request, assetResponse) {
     request.headers.get('Cookie'),
     url.searchParams,
   );
+  const showCatalogue = url.pathname === '/products' || url.pathname === '/products.html';
 
   let response = assetResponse;
 
@@ -47,12 +50,34 @@ function applyReferral(request, assetResponse) {
     });
   }
 
-  if (!code) {
+  if (!code && !showCatalogue) {
     return response;
   }
 
-  return new HTMLRewriter()
-    .on('a[href]', {
+  let catalogueHtml = '';
+
+  if (showCatalogue) {
+    try {
+      catalogueHtml = renderCatalogue(await loadCatalogue());
+    } catch {
+      catalogueHtml = catalogueStatus(
+        'We could not load the shapes just now. Please try again in a moment.',
+      );
+    }
+  }
+
+  let rewriter = new HTMLRewriter();
+
+  if (showCatalogue) {
+    rewriter = rewriter.on('#catalogue', {
+      element(element) {
+        element.setInnerContent(catalogueHtml, { html: true });
+      },
+    });
+  }
+
+  if (code) {
+    rewriter = rewriter.on('a[href]', {
       element(element) {
         const href = element.getAttribute('href');
         const next = withReferralQuery(href, code);
@@ -61,6 +86,8 @@ function applyReferral(request, assetResponse) {
           element.setAttribute('href', next);
         }
       },
-    })
-    .transform(response);
+    });
+  }
+
+  return rewriter.transform(response);
 }
