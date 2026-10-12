@@ -29,18 +29,18 @@
   },
   "assets/tiles/funerals": {
     "width": 1024,
-    "height": 768
+    "height": 683
   },
   "assets/tiles/birthdays": {
     "width": 1024,
     "height": 708
   },
   "assets/tiles/weddings": {
-    "width": 800,
-    "height": 533
+    "width": 1024,
+    "height": 683
   },
   "assets/tiles/just-because": {
-    "width": 1024,
-    "height": 576
+    "width": 845,
+    "height": 563
   }
 }

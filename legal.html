@@ -3,13 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="consent.js?v=3"></script>
   <meta name="description" content="Legal information for Picture Letters Ltd — customer terms, terms of service, privacy policy, and cookies policy." />
   <title>Legal — Picture Letters</title>
   <link rel="icon" href="assets/favicon.png" type="image/png" />
   <link rel="apple-touch-icon" href="assets/favicon.png" />
   <link rel="preload" href="assets/fonts/nunito-400.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/lora-italic-400.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="styles.min.css?v=78" />
+  <link rel="stylesheet" href="styles.min.css?v=99" />
   <script type="module" src="referral.js?v=1"></script>
 </head>
 <body>
@@ -190,6 +191,7 @@
                 <li>Photographs and order specifications you provide so we can produce your product</li>
                 <li>Messages and information you send through our contact form</li>
                 <li>Basic technical information needed to operate the website securely (see our <a href="#legal-cookies">Cookies Policy</a>)</li>
+                <li>If you accept analytics cookies, pages you view on this website, a cookie identifier, browser details, and an approximate location derived from your IP address</li>
               </ul>
               <p>We do not collect more data than is necessary for the purposes described in this policy.</p>
               <h2>3. How we use your data</h2>
@@ -200,15 +202,16 @@
                 <li>Review and respond to partner applications</li>
                 <li>Meet legal, tax, and regulatory obligations</li>
                 <li>Keep our website secure and functioning properly</li>
+                <li>Understand how this website is used, if you have accepted analytics cookies</li>
               </ul>
-              <p>We do not use your data for cross-site tracking, behavioural advertising, or selling your information to third parties.</p>
+              <p>We do not use your data for advertising, and we do not sell it.</p>
               <h2>4. Lawful bases for processing</h2>
               <p>We rely on the following lawful bases under UK GDPR, depending on the activity:</p>
               <ul>
                 <li><strong>Contract</strong> — where processing is necessary to fulfil an order or take steps at your request before entering into a contract</li>
                 <li><strong>Legitimate interests</strong> — where necessary to operate our business, respond to enquiries, and keep our website secure, balanced against your rights</li>
                 <li><strong>Legal obligation</strong> — where we must retain or disclose information to comply with law</li>
-                <li><strong>Consent</strong> — where you have given clear consent, for example when you voluntarily submit a form</li>
+                <li><strong>Consent</strong> — for Google Analytics on this website, and where you voluntarily submit a form. You can reject analytics cookies, and you can withdraw that consent at any time from Cookie settings in the footer. Rejecting or withdrawing does not affect your use of the site</li>
               </ul>
               <h2>5. Sharing your data</h2>
               <p>We share personal data only where necessary, such as with:</p>
@@ -218,9 +221,10 @@
                 <li>Authorities where we are legally required to do so</li>
               </ul>
               <p>The contact form on our website is hosted via Airtable. Information you submit through that form is received and stored by Airtable on our behalf. We require service providers to handle data securely and only for the purposes we specify.</p>
-              <p>We do not permit third parties to use your data for their own marketing or cross-site tracking.</p>
+              <p>If you accept analytics cookies, Google receives the visit data described above. We do not turn on Google advertising features. Google&rsquo;s own privacy information is at <a href="https://policies.google.com/privacy" rel="noopener noreferrer">policies.google.com/privacy</a>.</p>
+              <p>We do not permit service providers to use your data for their own advertising. Analytics data sent to Google is used to provide visit statistics for this website, with advertising features left off.</p>
               <h2>6. International transfers</h2>
-              <p>Some service providers may process data outside the UK. Where this happens, we ensure appropriate safeguards are in place in accordance with UK data protection law.</p>
+              <p>Some service providers may process data outside the UK. Google may process analytics data outside the UK, including in the United States. Where data leaves the UK, we use appropriate safeguards in accordance with UK data protection law.</p>
               <h2>7. How long we keep your data</h2>
               <p>How long we keep information depends on what it is. The schedule for data held in the Picture Letters app is published at <a href="https://app.pictureletters.com/data-retention" rel="noopener noreferrer">app.pictureletters.com/data-retention</a>. The periods below match that page.</p>
               <h3>Photos and collages</h3>
@@ -291,10 +295,19 @@
                       <td>Visitor cookie</td>
                       <td>2 years</td>
                     </tr>
+                    <tr>
+                      <td>Cookie choice (<code>pl_consent</code>)</td>
+                      <td>6 months</td>
+                    </tr>
+                    <tr>
+                      <td>Analytics cookies (<code>_ga</code> and <code>_ga_NP781W46WQ</code>)</td>
+                      <td>Up to 2 years, and only after you accept. Deleted from this browser if you reject later</td>
+                    </tr>
                   </tbody>
                 </table>
               </div>
               <p>Messages you send through the contact form on this website are stored by Airtable on our behalf until we delete them. They are not covered by the app schedule above.</p>
+              <p>Visit statistics held by Google are not stored in the Picture Letters app. Google keeps them for the period set in our Google Analytics account.</p>
               <h2>8. Your rights</h2>
               <p>Under UK data protection law, you have rights including the right to:</p>
               <ul>
@@ -320,34 +333,36 @@
             <summary class="legal-tile__summary">Cookies Policy</summary>
             <div class="legal-tile__content page-body page-body--legal">
               <p>This Cookies Policy explains how Picture Letters Ltd (&ldquo;we&rdquo;, &ldquo;us&rdquo;, &ldquo;our&rdquo;) uses cookies and similar technologies on our website.</p>
-              <p>We take a minimal approach: we only use cookies that are necessary for the website to function. We do not use analytics cookies, advertising cookies, or cross-site tracking technologies.</p>
+              <p>We use cookies that are strictly necessary for the site to work, and optional analytics cookies only if you accept them. We do not use advertising cookies or cross-site tracking.</p>
               <h2>1. What are cookies?</h2>
               <p>Cookies are small text files placed on your device when you visit a website. They are widely used to make websites work, or work more efficiently, and to provide information to site owners.</p>
               <p>Similar technologies, such as local storage, may be used for comparable purposes. In this policy, we use &ldquo;cookies&rdquo; to refer to cookies and similar technologies unless stated otherwise.</p>
               <h2>2. How we use cookies</h2>
-              <p>We use only strictly necessary cookies. These are required to provide core website functionality and security. Under UK privacy and electronic communications law (including PECR), we do not need your consent to use cookies that are strictly necessary.</p>
+              <p>Strictly necessary cookies keep the site working, including remembering whether you have accepted or rejected analytics. Under UK privacy and electronic communications law (including PECR), we do not need your consent for those cookies.</p>
+              <p>Analytics cookies are not strictly necessary. We do not set them, and we do not load Google Analytics, unless you choose Accept. If you choose Reject, or if you have not chosen yet, no analytics data is sent.</p>
               <p>We do not use:</p>
               <ul>
-                <li>Analytics or performance cookies (such as Google Analytics)</li>
                 <li>Advertising or marketing cookies</li>
                 <li>Social media tracking pixels</li>
                 <li>Cross-site tracking or profiling technologies</li>
               </ul>
               <h2>3. Cookies we may use</h2>
-              <p>Because our website is largely static, we set very few cookies ourselves. The types of cookies that may be used when you visit our site are described below.</p>
               <h3>Strictly necessary cookies</h3>
               <ul>
-                <li><strong>Purpose:</strong> To enable basic website operation, security, and any essential session functionality</li>
-                <li><strong>Duration:</strong> Session or short-term, as required for functionality</li>
-                <li><strong>Provider:</strong> Picture Letters Ltd / our hosting provider</li>
+                <li><strong>Cookie choice (<code>pl_consent</code>).</strong> Stores Accept or Reject for 6 months, so we do not ask on every page and so analytics stays off after a rejection. Set by Picture Letters.</li>
+                <li><strong>Hosting and security.</strong> Our hosting provider may set short-lived cookies needed to serve the site securely.</li>
               </ul>
               <p>If you arrive from a partner link that includes a <code>ref</code> code, we set a first-party <code>pl_ref</code> cookie so a later visit to our app can attribute your project to that partner. The cookie stores only the referral code, lasts 30 days, and is shared with <code>app.pictureletters.com</code> on the same parent domain. It is first-touch: a later code does not replace an existing one.</p>
               <p>The app also records that referral visit and sets a separate visitor cookie that lasts 2 years. How long those records are kept is described at <a href="https://app.pictureletters.com/data-retention" rel="noopener noreferrer">app.pictureletters.com/data-retention</a>.</p>
+              <h3>Analytics cookies, only after you accept</h3>
+              <p>If you accept, Google Analytics sets first-party cookies so visits can be counted over time. The usual cookies are <code>_ga</code> and <code>_ga_NP781W46WQ</code>. They can last up to 2 years. Google receives the pages you view, a cookie identifier, browser details, and an approximate location derived from your IP address. We use that only to understand how this website is used. Advertising storage stays off.</p>
+              <p>If you later choose Reject in Cookie settings, we stop loading Google Analytics and delete those analytics cookies from this browser. Data already received by Google is kept for the period set in our Google Analytics account. It is not copied into Picture Letters systems.</p>
               <h3>Third-party embed cookies</h3>
               <p>Some pages include embedded forms hosted by Airtable (for example on our Contact Us page). When you interact with those embedded forms, Airtable may set cookies that are necessary to operate the form securely. We do not control those cookies directly. For more information, please refer to Airtable&rsquo;s privacy and cookie documentation.</p>
               <p>We only embed third-party tools where necessary to provide the service you request.</p>
-              <h2>4. Managing cookies</h2>
-              <p>Most web browsers allow you to control cookies through their settings. You can usually refuse or delete cookies, but blocking strictly necessary cookies may affect how parts of the website work, including embedded forms.</p>
+              <h2>4. Your choice</h2>
+              <p>On your first visit, a banner lets you accept analytics cookies, or open Set preference to reject them. Either choice leaves the rest of the site available. You can change your mind at any time with Cookie settings in the footer. When the 6-month choice cookie expires, we ask again, and analytics stays off until you accept.</p>
+              <p>Most web browsers also let you refuse or delete cookies. Blocking strictly necessary cookies may affect referral links, the cookie banner, and embedded forms.</p>
               <p>For guidance on managing cookies in common browsers, visit <a href="https://www.aboutcookies.org" rel="noopener noreferrer">aboutcookies.org</a> or your browser&rsquo;s help pages.</p>
               <h2>5. Personal data</h2>
               <p>Where cookies involve personal data, we handle that information in accordance with our <a href="#legal-privacy">Privacy Policy</a>.</p>
@@ -384,6 +399,7 @@
           <ul class="footer-links">
             <li><a href="contact.html">Contact Us</a></li>
             <li><a href="legal.html" aria-current="page">Legal</a></li>
+            <li><button type="button" data-cookie-settings>Cookie settings</button></li>
           </ul>
         </nav>
       </div>
