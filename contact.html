@@ -6,11 +6,13 @@
   <script src="consent.js?v=3"></script>
   <meta name="description" content="Contact Picture Letters — share your questions and we'll reply as soon as possible." />
   <title>Contact Us — Picture Letters</title>
+  <link rel="canonical" href="https://pictureletters.com/contact.html" />
   <link rel="icon" href="assets/favicon.png" type="image/png" />
   <link rel="apple-touch-icon" href="assets/favicon.png" />
   <link rel="preload" href="assets/fonts/nunito-400.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/lora-italic-400.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="styles.min.css?v=99" />
+  <link rel="stylesheet" href="styles.min.css?v=106" />
+  <link rel="stylesheet" href="graphite.css?v=8" />
   <script type="module" src="referral.js?v=1"></script>
 </head>
 <body>
@@ -41,6 +43,34 @@
   </header>
 
   <main>
+
+    <section class="page-content" aria-labelledby="contact-heading">
+      <div class="page-content-inner">
+        <h1 class="page-heading" id="contact-heading">Drop us a Note!</h1>
+        <div class="home-contact-card">
+          <h2 class="home-contact-heading" id="contact-form-heading">Want to discuss your project with us?</h2>
+          <p class="home-contact-text">We love helping our clients with their collages and would be thrilled to help you with yours.</p>
+          <form class="home-contact-form" id="contact-form" data-source="contact">
+            <label class="home-contact-label" for="contact-name">Name *</label>
+            <input class="home-contact-input" id="contact-name" name="name" type="text" autocomplete="name" required />
+            <div class="home-contact-row">
+              <div class="home-contact-field">
+                <label class="home-contact-label" for="contact-email">Email *</label>
+                <input class="home-contact-input" id="contact-email" name="email" type="email" autocomplete="email" required />
+              </div>
+              <div class="home-contact-field">
+                <label class="home-contact-label" for="contact-phone">Phone number</label>
+                <input class="home-contact-input" id="contact-phone" name="phone" type="tel" autocomplete="tel" />
+              </div>
+            </div>
+            <label class="home-contact-label" for="contact-message">Message *</label>
+            <textarea class="home-contact-input home-contact-message" id="contact-message" name="message" rows="5" required></textarea>
+            <button class="btn home-contact-submit" type="submit">Submit</button>
+            <p class="home-contact-status" role="status" hidden></p>
+          </form>
+        </div>
+      </div>
+    </section>
     <section class="hero hero--compact" aria-label="Picture Letters samples">
       <div class="hero-rows">
         <div class="marquee-row marquee-row--rtl">
@@ -82,26 +112,6 @@
       </div>
     </section>
 
-    <section class="page-content" aria-labelledby="contact-heading">
-      <div class="page-content-inner page-content-inner--form">
-        <h1 class="page-heading" id="contact-heading">Drop us a Note!</h1>
-        <div class="page-body">
-          <p>Share your questions with us here - we always aim to reply as soon as possible.</p>
-        </div>
-        <div class="page-form-embed">
-          <iframe
-            class="airtable-embed airtable-dynamic-height"
-            id="contact-form-embed"
-            title="Contact Picture Letters"
-            src="https://airtable.com/embed/appmNgmruz2Hb4JU2/pageVyjotVc9UuWWO/form"
-            frameborder="0"
-            scrolling="no"
-            width="100%"
-            height="533"
-          ></iframe>
-        </div>
-      </div>
-    </section>
   </main>
 
   <footer class="site-footer">
@@ -112,6 +122,20 @@
             <img src="assets/logo-horizontal.svg" alt="" class="footer-logo" width="180" height="38" />
           </a>
           <p class="footer-motto">Captured memories, treasured forever.</p>
+          <nav class="footer-socials" aria-label="Social media">
+            <a class="footer-social" href="https://www.instagram.com/pictureletters/" target="_blank" rel="noopener noreferrer" aria-label="Picture Letters on Instagram">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3.5" y="3.5" width="17" height="17" rx="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                <circle cx="17.15" cy="6.85" r="0.9" fill="currentColor"/>
+              </svg>
+            </a>
+            <a class="footer-social" href="https://www.facebook.com/people/Picture-Letters/61590930893067/" target="_blank" rel="noopener noreferrer" aria-label="Picture Letters on Facebook">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="currentColor" d="M14 8.7h3V5.6h-3c-2.4 0-4 1.6-4 4V12H8v3h2v6.4h3V15h2.5l.5-3H13v-1.6c0-.9.4-1.7 1-1.7z"/>
+              </svg>
+            </a>
+          </nav>
           <p class="footer-copy">&copy; 2026 Picture Letters Ltd, all rights reserved.</p>
         </div>
         <nav class="footer-nav" aria-label="Footer navigation">
@@ -133,6 +157,7 @@
     </div>
   </footer>
 
-  <script src="script.js?v=31"></script>
+  <script src="script.js?v=36"></script>
+  <script src="contact-form.js?v=1"></script>
 </body>
 </html>

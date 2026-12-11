@@ -4,14 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <script src="consent.js?v=3"></script>
-  <meta name="description" content="Picture Letters shapes — photo collages printed on MDF, ready to order." />
+  <meta name="description" content="Picture Letters shapes — letters, numbers, and silhouettes printed on 9mm MDF, from £40." />
   <title>Products — Picture Letters</title>
   <link rel="canonical" href="https://pictureletters.com/products.html" />
   <link rel="icon" href="assets/favicon.png" type="image/png" />
   <link rel="apple-touch-icon" href="assets/favicon.png" />
   <link rel="preload" href="assets/fonts/nunito-400.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/lora-italic-400.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="styles.min.css?v=99" />
+  <link rel="stylesheet" href="styles.min.css?v=106" />
+  <link rel="stylesheet" href="graphite.css?v=4" />
   <script type="module" src="referral.js?v=1"></script>
 </head>
 <body>
@@ -42,6 +43,21 @@
   </header>
 
   <main>
+
+    <section class="page-content" aria-labelledby="products-heading">
+      <div class="page-content-inner page-content-inner--products">
+        <h1 class="page-heading" id="products-heading">Our Shapes</h1>
+        <p class="page-intro">Photo collages printed on 9mm MDF. Letters, numbers, and silhouettes, from £40. Pick a shape and start your order.</p>
+        <div class="catalogue-tools">
+          <input class="catalogue-search" id="shape-search" type="search" placeholder="Search shapes" aria-label="Search shapes" />
+          <div class="catalogue-tags" id="catalogue-tags" role="group" aria-label="Filter by tag" hidden></div>
+        </div>
+        <p class="catalogue-status" id="catalogue-empty" hidden>No shapes match.</p>
+        <div class="catalogue" id="catalogue">
+          <p class="catalogue-status">Shapes will appear here in a moment.</p>
+        </div>
+      </div>
+    </section>
     <section class="hero hero--compact" aria-label="Picture Letters samples">
       <div class="hero-rows">
         <div class="marquee-row marquee-row--rtl">
@@ -83,20 +99,6 @@
       </div>
     </section>
 
-    <section class="page-content" aria-labelledby="products-heading">
-      <div class="page-content-inner page-content-inner--products">
-        <h1 class="page-heading" id="products-heading">Our Shapes</h1>
-        <p class="page-intro">Photo collages printed on MDF. Pick a shape and start your order.</p>
-        <div class="catalogue-tools">
-          <input class="catalogue-search" id="shape-search" type="search" placeholder="Search shapes" aria-label="Search shapes" />
-          <div class="catalogue-tags" id="catalogue-tags" role="group" aria-label="Filter by tag" hidden></div>
-        </div>
-        <p class="catalogue-status" id="catalogue-empty" hidden>No shapes match.</p>
-        <div class="catalogue" id="catalogue">
-          <p class="catalogue-status">Shapes will appear here in a moment.</p>
-        </div>
-      </div>
-    </section>
   </main>
 
   <footer class="site-footer">
@@ -107,6 +109,20 @@
             <img src="assets/logo-horizontal.svg" alt="" class="footer-logo" width="180" height="38" />
           </a>
           <p class="footer-motto">Captured memories, treasured forever.</p>
+          <nav class="footer-socials" aria-label="Social media">
+            <a class="footer-social" href="https://www.instagram.com/pictureletters/" target="_blank" rel="noopener noreferrer" aria-label="Picture Letters on Instagram">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3.5" y="3.5" width="17" height="17" rx="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                <circle cx="17.15" cy="6.85" r="0.9" fill="currentColor"/>
+              </svg>
+            </a>
+            <a class="footer-social" href="https://www.facebook.com/people/Picture-Letters/61590930893067/" target="_blank" rel="noopener noreferrer" aria-label="Picture Letters on Facebook">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="currentColor" d="M14 8.7h3V5.6h-3c-2.4 0-4 1.6-4 4V12H8v3h2v6.4h3V15h2.5l.5-3H13v-1.6c0-.9.4-1.7 1-1.7z"/>
+              </svg>
+            </a>
+          </nav>
           <p class="footer-copy">&copy; 2026 Picture Letters Ltd, all rights reserved.</p>
         </div>
         <nav class="footer-nav" aria-label="Footer navigation">
@@ -139,7 +155,32 @@
     </div>
   </div>
 
-  <script src="script.js?v=31"></script>
-  <script type="module" src="products-cart.js?v=5"></script>
+  <dialog class="shape-dialog" id="shape-dialog" aria-labelledby="shape-dialog-name">
+    <div class="shape-dialog__panel">
+      <button type="button" class="shape-dialog__close" id="shape-dialog-close" aria-label="Close">
+        <span aria-hidden="true">&times;</span>
+      </button>
+      <div class="shape-dialog__images" id="shape-dialog-images"></div>
+      <div class="shape-dialog__copy">
+        <div class="shape-dialog__title">
+          <h2 class="shape-dialog__name" id="shape-dialog-name"></h2>
+          <p class="shape-dialog__price" id="shape-dialog-price" hidden></p>
+        </div>
+        <p class="shape-dialog__text" id="shape-dialog-text" hidden></p>
+        <div class="shape-dialog__actions">
+          <button type="button" class="shape-dialog__add" id="shape-dialog-add">Add to cart</button>
+          <div class="shape-card__qty" id="shape-dialog-qty" hidden>
+            <button type="button" class="shape-card__qty-btn" id="shape-dialog-remove" aria-label="Remove one">−</button>
+            <span class="shape-card__count" id="shape-dialog-count">0</span>
+            <button type="button" class="shape-card__qty-btn" id="shape-dialog-another" aria-label="Add another">+</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="script.js?v=36"></script>
+  <script type="module" src="products-catalogue.js?v=2"></script>
+  <script type="module" src="products-cart.js?v=8"></script>
 </body>
 </html>

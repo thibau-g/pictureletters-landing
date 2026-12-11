@@ -1,25 +1,12 @@
 const CATALOGUE_URL = 'https://app.pictureletters.com/api/catalogue';
 const TAGS_URL = 'https://app.pictureletters.com/letters/select';
-const CATALOGUE_CACHE = new Request('https://pictureletters.com/catalogue-cache/v4');
 
 export async function loadCatalogue() {
-  const cacheKey = CATALOGUE_CACHE;
-
-  try {
-    const hit = await caches.default.match(cacheKey);
-    if (hit) {
-      const cached = await hit.json();
-      if (cached && Array.isArray(cached.shapes)) {
-        return cached;
-      }
-    }
-  } catch {
-    // The cache is a shortcut. A miss or a bad entry falls through to the app.
-  }
-
+  // Signed photo URLs expire. Fetch them for this response only.
   const [response, tagsBySlug] = await Promise.all([
     fetch(CATALOGUE_URL, {
       headers: { Accept: 'application/json' },
+      cf: { cacheTtl: 0 },
       signal: AbortSignal.timeout(20000),
     }),
     loadTagsBySlug(),
@@ -36,20 +23,6 @@ export async function loadCatalogue() {
   }
 
   attachTags(data, tagsBySlug);
-
-  try {
-    await caches.default.put(
-      cacheKey,
-      new Response(JSON.stringify(data), {
-        headers: {
-          'Content-Type': 'application/json',
-          'Cache-Control': 'public, max-age=300',
-        },
-      }),
-    );
-  } catch {
-    // Serving the fresh payload still works if the cache cannot store it.
-  }
 
   return data;
 }
@@ -86,6 +59,7 @@ function normalizeShape(shape) {
   const width = positiveInt(shape.image?.width);
   const height = positiveInt(shape.image?.height);
   const imageUrl = safeImageUrl(shape.image?.url);
+  const storeImage = normalizeStoreImage(shape.storeImage, name);
 
   const amount = shape.price?.currency === 'GBP' && Number.isInteger(shape.price.amount)
     ? shape.price.amount
@@ -103,7 +77,27 @@ function normalizeShape(shape) {
     width,
     height,
     alt: cleanText(shape.image?.alt, 160) || name,
+    storeImage,
     sortOrder: Number.isFinite(Number(shape.sortOrder)) ? Number(shape.sortOrder) : 0,
+  };
+}
+
+function normalizeStoreImage(store, name) {
+  if (!store || typeof store !== 'object') {
+    return null;
+  }
+
+  const url = safeImageUrl(store.url);
+
+  if (!url) {
+    return null;
+  }
+
+  return {
+    url,
+    width: positiveInt(store.width),
+    height: positiveInt(store.height),
+    alt: cleanText(store.alt, 160) || `${name} in situ`,
   };
 }
 
@@ -116,9 +110,6 @@ function compareShapes(a, b) {
 }
 
 function renderCard(shape) {
-  const image = shape.imageUrl
-    ? `<img src="${escapeHtml(shape.imageUrl)}" alt="${escapeHtml(shape.alt)}"${sizeAttrs(shape)} loading="lazy" decoding="async" />`
-    : '';
   const description = shape.description
     ? `<p class="shape-card__text">${escapeHtml(shape.description)}</p>`
     : '';
@@ -141,8 +132,10 @@ function renderCard(shape) {
     ? ` data-tags="${escapeHtml(JSON.stringify(shape.tags))}"`
     : '';
 
-  return `<article class="shape-card"${slugAttr}${priceAttr}${tagsAttr}>
-      <div class="shape-card__media">${image}</div>
+  const photoClass = shape.storeImage ? ' shape-card--photo' : '';
+
+  return `<article class="shape-card${photoClass}"${slugAttr}${priceAttr}${tagsAttr}>
+      <div class="shape-card__media">${renderMedia(shape)}</div>
       <div class="shape-card__body">
         <div class="shape-card__title">
           <span class="shape-card__name">${escapeHtml(shape.name)}</span>
@@ -152,6 +145,33 @@ function renderCard(shape) {
         ${actions}
       </div>
     </article>`;
+}
+
+function renderMedia(shape) {
+  const photo = shape.storeImage
+    ? `<img class="shape-card__photo" src="${escapeHtml(shape.storeImage.url)}" alt="${escapeHtml(shape.storeImage.alt)}"${sizeAttrs(shape.storeImage.width, shape.storeImage.height)} loading="lazy" decoding="async" />`
+    : '';
+  const outline = shape.imageUrl
+    ? `<img class="shape-card__outline" src="${escapeHtml(shape.imageUrl)}" alt="${escapeHtml(shape.alt)}"${sizeAttrs(shape.width, shape.height)} loading="lazy" decoding="async"${photo ? ' aria-hidden="true"' : ''} />`
+    : '';
+
+  if (!photo && !outline) {
+    return '';
+  }
+
+  return `<button type="button" class="shape-card__open" data-open aria-haspopup="dialog" aria-label="View ${escapeHtml(shape.name)}"${aspectStyle(shape.storeImage)}>${photo}${outline}</button>`;
+}
+
+function aspectStyle(storeImage) {
+  if (!storeImage) {
+    return '';
+  }
+
+  if (storeImage.width && storeImage.height) {
+    return ` style="aspect-ratio: ${storeImage.width} / ${storeImage.height}"`;
+  }
+
+  return ' style="aspect-ratio: 4 / 3"';
 }
 
 function statusHtml(message) {
@@ -283,6 +303,14 @@ function formatPrice(price) {
 }
 
 function safeImageUrl(value) {
+  if (typeof value === 'string') {
+    const path = value.trim();
+
+    if (/^\/assets\/[A-Za-z0-9._/-]+$/.test(path) && !path.includes('..')) {
+      return path;
+    }
+  }
+
   return safeHttpsUrl(
     value,
     (hostname) =>
@@ -320,11 +348,18 @@ function positiveInt(value) {
   return Math.round(number);
 }
 
-function sizeAttrs(shape) {
-  if (!shape.width || !shape.height) {
-    return '';
+function sizeAttrs(width, height) {
+  const attrs = [];
+
+  if (width) {
+    attrs.push(` width="${width}"`);
   }
-  return ` width="${shape.width}" height="${shape.height}"`;
+
+  if (height) {
+    attrs.push(` height="${height}"`);
+  }
+
+  return attrs.join('');
 }
 
 function escapeHtml(value) {

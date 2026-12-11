@@ -4,9 +4,16 @@ import {
   withReferralQuery,
 } from '../referral.js';
 import { catalogueStatus, loadCatalogue, renderCatalogue } from './catalogue.js';
+import { handleContact } from './contact.js';
 
 export default {
   async fetch(request, env) {
+    const url = new URL(request.url);
+
+    if (url.pathname === '/api/contact') {
+      return handleContact(request, env);
+    }
+
     const assetResponse = await env.ASSETS.fetch(request);
 
     try {
@@ -33,16 +40,25 @@ async function decorateHtml(request, assetResponse) {
   const showCatalogue = url.pathname === '/products' || url.pathname === '/products.html';
 
   let response = assetResponse;
+  const rewriteHeaders = (shouldSetCookie && code) || showCatalogue;
 
-  if (shouldSetCookie && code) {
+  if (rewriteHeaders) {
     const headers = new Headers(assetResponse.headers);
-    headers.append(
-      'Set-Cookie',
-      buildReferralSetCookie(code, {
-        hostname: url.hostname,
-        secure: url.protocol === 'https:',
-      }),
-    );
+
+    if (shouldSetCookie && code) {
+      headers.append(
+        'Set-Cookie',
+        buildReferralSetCookie(code, {
+          hostname: url.hostname,
+          secure: url.protocol === 'https:',
+        }),
+      );
+    }
+
+    if (showCatalogue) {
+      headers.set('Cache-Control', 'private, no-store');
+    }
+
     response = new Response(assetResponse.body, {
       status: assetResponse.status,
       statusText: assetResponse.statusText,

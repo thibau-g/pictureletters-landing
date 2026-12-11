@@ -19,7 +19,12 @@
       "/products",
       "/contact.html",
       "/legal.html",
-      "/become-a-partner.html"
+      "/become-a-partner.html",
+      "/api/contact"
     ]
+  },
+  "vars": {
+    "RESEND_FROM": "Picture Letters <team@pictureletters.com>",
+    "RESEND_TO": "team@pictureletters.com"
   }
 }

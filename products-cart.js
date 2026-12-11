@@ -11,6 +11,7 @@ const totalEl = document.querySelector('#cart-total');
 const continueLink = document.querySelector('#cart-continue');
 
 if (catalogue && bar && shapesEl && totalEl && continueLink) {
+  const boot = () => {
   const cards = new Map();
 
   catalogue.querySelectorAll('.shape-card[data-slug]').forEach((card) => {
@@ -21,12 +22,12 @@ if (catalogue && bar && shapesEl && totalEl && continueLink) {
       return;
     }
 
+    const outline = card.querySelector('.shape-card__outline');
+
     cards.set(slug, {
       card,
       name: card.querySelector('.shape-card__name')?.textContent || slug,
-      image: card.querySelector('.shape-card__media img')?.currentSrc
-        || card.querySelector('.shape-card__media img')?.getAttribute('src')
-        || '',
+      image: outline?.currentSrc || outline?.getAttribute('src') || '',
       price: Number.isInteger(price) ? price : 0,
     });
   });
@@ -82,6 +83,84 @@ if (catalogue && bar && shapesEl && totalEl && continueLink) {
   }
 
   search?.addEventListener('input', applyFilters);
+
+  const dialog = document.querySelector('#shape-dialog');
+  const dialogImages = document.querySelector('#shape-dialog-images');
+  const dialogName = document.querySelector('#shape-dialog-name');
+  const dialogPrice = document.querySelector('#shape-dialog-price');
+  const dialogText = document.querySelector('#shape-dialog-text');
+  const dialogAdd = document.querySelector('#shape-dialog-add');
+  const dialogQty = document.querySelector('#shape-dialog-qty');
+  const dialogCount = document.querySelector('#shape-dialog-count');
+  const dialogRemove = document.querySelector('#shape-dialog-remove');
+  const dialogAnother = document.querySelector('#shape-dialog-another');
+  const dialogClose = document.querySelector('#shape-dialog-close');
+
+  catalogue.addEventListener('click', (event) => {
+    const opener = event.target.closest('[data-open]');
+
+    if (!opener || !catalogue.contains(opener)) {
+      return;
+    }
+
+    const card = opener.closest('.shape-card');
+
+    if (card) {
+      openDialog(card);
+    }
+  });
+
+  dialogClose?.addEventListener('click', () => {
+    dialog?.close();
+  });
+
+  dialog?.addEventListener('click', (event) => {
+    if (event.target !== dialog) {
+      return;
+    }
+
+    const box = dialog.getBoundingClientRect();
+    const inside = event.clientX >= box.left
+      && event.clientX <= box.right
+      && event.clientY >= box.top
+      && event.clientY <= box.bottom;
+
+    if (!inside) {
+      dialog.close();
+    }
+  });
+
+  dialog?.addEventListener('close', () => {
+    dialogImages?.replaceChildren();
+
+    if (dialogName) {
+      dialogName.textContent = '';
+    }
+
+    if (dialogPrice) {
+      dialogPrice.textContent = '';
+      dialogPrice.hidden = true;
+    }
+
+    if (dialogText) {
+      dialogText.textContent = '';
+      dialogText.hidden = true;
+    }
+
+    delete dialog.dataset.slug;
+  });
+
+  dialogAdd?.addEventListener('click', () => {
+    changeDialogCount(1);
+  });
+
+  dialogAnother?.addEventListener('click', () => {
+    changeDialogCount(1);
+  });
+
+  dialogRemove?.addEventListener('click', () => {
+    changeDialogCount(-1);
+  });
 
   catalogue.addEventListener('click', (event) => {
     const button = event.target.closest('[data-add], [data-remove]');
@@ -197,6 +276,154 @@ if (catalogue && bar && shapesEl && totalEl && continueLink) {
     bar.hidden = cart.length === 0;
     document.body.classList.toggle('has-cart-bar', cart.length > 0);
     continueLink.href = continueHref(cart);
+    syncDialog();
+  }
+
+  function openDialog(card) {
+    if (!dialog || !dialogImages || !dialogName) {
+      return;
+    }
+
+    const slug = card.getAttribute('data-slug') || '';
+    const name = card.querySelector('.shape-card__name')?.textContent?.trim() || slug;
+    const price = card.querySelector('.shape-card__price')?.textContent?.trim() || '';
+    const text = card.querySelector('.shape-card__text')?.textContent?.trim() || '';
+    const photo = card.querySelector('.shape-card__photo');
+    const outline = card.querySelector('.shape-card__outline');
+    const captions = Boolean(photo && outline);
+
+    dialogName.textContent = name;
+
+    if (dialogPrice) {
+      dialogPrice.textContent = price;
+      dialogPrice.hidden = !price;
+    }
+
+    if (dialogText) {
+      dialogText.textContent = text;
+      dialogText.hidden = !text;
+    }
+
+    dialogImages.replaceChildren();
+
+    if (photo) {
+      appendDialogFigure(photo, captions ? 'In situ' : '');
+    }
+
+    if (outline) {
+      appendDialogFigure(outline, captions ? name : '');
+    }
+
+    if (dialogAdd) {
+      dialogAdd.hidden = !slug || !cards.has(slug);
+    }
+
+    dialog.dataset.slug = slug;
+
+    if (!dialog.open) {
+      dialog.showModal();
+    }
+
+    syncDialog();
+  }
+
+  function appendDialogFigure(source, caption) {
+    const figure = document.createElement('figure');
+    figure.className = 'shape-dialog__figure';
+
+    const img = document.createElement('img');
+    img.src = source.currentSrc || source.getAttribute('src') || '';
+    img.alt = source.getAttribute('alt') || '';
+    img.decoding = 'async';
+
+    const width = source.getAttribute('width');
+    const height = source.getAttribute('height');
+
+    if (width) {
+      img.setAttribute('width', width);
+    }
+
+    if (height) {
+      img.setAttribute('height', height);
+    }
+
+    figure.append(img);
+
+    if (caption) {
+      const cap = document.createElement('figcaption');
+      cap.className = 'shape-dialog__caption';
+      cap.textContent = caption;
+      cap.setAttribute('aria-hidden', 'true');
+      figure.append(cap);
+    }
+
+    dialogImages.append(figure);
+  }
+
+  function changeDialogCount(delta) {
+    const slug = dialog?.dataset.slug;
+
+    if (!slug || !cards.has(slug)) {
+      return;
+    }
+
+    if (delta > 0) {
+      if (cart.length >= MAX_SHAPES) {
+        return;
+      }
+
+      cart.push(slug);
+    } else {
+      const index = cart.lastIndexOf(slug);
+
+      if (index === -1) {
+        return;
+      }
+
+      cart.splice(index, 1);
+    }
+
+    saveCart(cart);
+    render();
+  }
+
+  function syncDialog() {
+    if (!dialog?.open || !dialogAdd) {
+      return;
+    }
+
+    const slug = dialog.dataset.slug || '';
+    const count = cart.filter((item) => item === slug).length;
+    const full = cart.length >= MAX_SHAPES;
+    const name = dialogName?.textContent?.trim() || slug;
+
+    if (dialogCount) {
+      dialogCount.textContent = String(count);
+    }
+
+    dialogAdd.hidden = count > 0;
+    dialogAdd.disabled = full;
+    dialogAdd.textContent = 'Add to cart';
+
+    if (dialogQty) {
+      dialogQty.hidden = count === 0;
+    }
+
+    if (dialogRemove) {
+      dialogRemove.setAttribute('aria-label', `Remove one ${name}`);
+    }
+
+    if (dialogAnother) {
+      dialogAnother.disabled = full;
+      dialogAnother.setAttribute('aria-label', `Add another ${name}`);
+    }
+  }
+  };
+
+  if (catalogue.querySelector('.shape-card')) {
+    boot();
+  } else {
+    document.addEventListener('pl-catalogue-ready', boot, { once: true });
   }
 }
 

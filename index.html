@@ -4,14 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <script src="consent.js?v=3"></script>
-  <meta name="description" content="Picture Letters — photo collages printed on MDF letters." />
-  <title>Picture Letters</title>
+  <meta name="description" content="Picture Letters are photo collages printed on 9mm MDF. Spell a name, an age, or an occasion in pictures. Shapes start from £40." />
+  <title>Picture Letters — Photo Collages Printed on MDF</title>
+  <link rel="canonical" href="https://pictureletters.com/" />
   <link rel="icon" href="assets/favicon.png" type="image/png" />
   <link rel="apple-touch-icon" href="assets/favicon.png" />
   <link rel="preload" href="assets/fonts/nunito-400.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/lora-italic-400.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" as="image" type="image/webp" fetchpriority="high" imagesrcset="assets/samples/son-480.webp 480w, assets/samples/son-800.webp 800w" imagesizes="(max-width: 700px) 45vw, 28vh" />
-  <link rel="stylesheet" href="styles.min.css?v=99" />
+  <link rel="preload" as="image" href="assets/hero/mum-hanging.jpg" fetchpriority="high" />
+  <link rel="stylesheet" href="rebuild.css?v=33" />
   <script type="module" src="referral.js?v=1"></script>
 </head>
 <body>
@@ -50,177 +51,66 @@
   </div>
 
   <main>
-    <section class="hero" aria-label="Picture Letters samples">
-      <div class="hero-rows">
-        <div class="marquee-row marquee-row--rtl">
-          <div class="marquee-track">
-            <div class="marquee-set">
-              <img class="marquee-letter" src="assets/samples/son-800.webp" srcset="assets/samples/son-480.webp 480w, assets/samples/son-800.webp 800w" sizes="(max-width: 700px) 45vw, 28vh" width="800" height="347" alt="" loading="eager" decoding="async" fetchpriority="high" />
-              <img class="marquee-letter" src="assets/samples/18-800.webp" srcset="assets/samples/18-480.webp 480w, assets/samples/18-800.webp 800w" sizes="(max-width: 700px) 45vw, 28vh" width="800" height="707" alt="" loading="eager" decoding="async" />
-              <img class="marquee-letter" src="assets/samples/mum-800.webp" srcset="assets/samples/mum-480.webp 480w, assets/samples/mum-800.webp 800w" sizes="(max-width: 700px) 45vw, 28vh" width="800" height="317" alt="" loading="eager" decoding="async" />
-              <img class="marquee-letter" src="assets/samples/heart-800.webp" srcset="assets/samples/heart-480.webp 480w, assets/samples/heart-800.webp 800w" sizes="(max-width: 700px) 45vw, 28vh" width="800" height="800" alt="" loading="eager" decoding="async" />
-              <img class="marquee-letter" src="assets/samples/kilimanjaro-800.webp" srcset="assets/samples/kilimanjaro-480.webp 480w, assets/samples/kilimanjaro-640.webp 640w, assets/samples/kilimanjaro-800.webp 800w" sizes="(max-width: 700px) 45vw, 28vh" width="800" height="723" alt="" loading="eager" decoding="async" />
-              <img class="marquee-letter" src="assets/samples/family-800.webp?v=2" srcset="assets/samples/family-480.webp?v=2 480w, assets/samples/family-800.webp?v=2 800w, assets/samples/family-1600.webp?v=2 1024w" sizes="(max-width: 700px) 45vw, 88vh" width="1024" height="267" alt="" loading="eager" decoding="async" />
-              <img class="marquee-letter" src="assets/samples/liz-800.webp" srcset="assets/samples/liz-480.webp 480w, assets/samples/liz-800.webp 800w" sizes="(max-width: 700px) 45vw, 28vh" width="800" height="451" alt="" loading="eager" decoding="async" />
-              <img class="marquee-letter" src="assets/samples/son-800.webp" srcset="assets/samples/son-480.webp 480w, assets/samples/son-800.webp 800w" sizes="(max-width: 700px) 45vw, 28vh" width="800" height="347" alt="" loading="eager" decoding="async" />
-              <img class="marquee-letter" src="assets/samples/18-800.webp" srcset="assets/samples/18-480.webp 480w, assets/samples/18-800.webp 800w" sizes="(max-width: 700px) 45vw, 28vh" width="800" height="707" alt="" loading="eager" decoding="async" />
-              <img class="marquee-letter" src="assets/samples/mum-800.webp" srcset="assets/samples/mum-480.webp 480w, assets/samples/mum-800.webp 800w" sizes="(max-width: 700px) 45vw, 28vh" width="800" height="317" alt="" loading="eager" decoding="async" />
-              <img class="marquee-letter" src="assets/samples/heart-800.webp" srcset="assets/samples/heart-480.webp 480w, assets/samples/heart-800.webp 800w" sizes="(max-width: 700px) 45vw, 28vh" width="800" height="800" alt="" loading="eager" decoding="async" />
-              <img class="marquee-letter" src="assets/samples/kilimanjaro-800.webp" srcset="assets/samples/kilimanjaro-480.webp 480w, assets/samples/kilimanjaro-640.webp 640w, assets/samples/kilimanjaro-800.webp 800w" sizes="(max-width: 700px) 45vw, 28vh" width="800" height="723" alt="" loading="eager" decoding="async" />
-              <img class="marquee-letter" src="assets/samples/family-800.webp?v=2" srcset="assets/samples/family-480.webp?v=2 480w, assets/samples/family-800.webp?v=2 800w, assets/samples/family-1600.webp?v=2 1024w" sizes="(max-width: 700px) 45vw, 88vh" width="1024" height="267" alt="" loading="eager" decoding="async" />
-              <img class="marquee-letter" src="assets/samples/liz-800.webp" srcset="assets/samples/liz-480.webp 480w, assets/samples/liz-800.webp 800w" sizes="(max-width: 700px) 45vw, 28vh" width="800" height="451" alt="" loading="eager" decoding="async" />
-            </div>
-            <div class="marquee-set" aria-hidden="true">
-              <img class="marquee-letter" src="assets/samples/son-800.webp" srcset="assets/samples/son-480.webp 480w, assets/samples/son-800.webp 800w" sizes="(max-width: 700px) 45vw, 28vh" width="800" height="347" alt="" loading="lazy" decoding="async" />
-              <img class="marquee-letter" src="assets/samples/18-800.webp" srcset="assets/samples/18-480.webp 480w, assets/samples/18-800.webp 800w" sizes="(max-width: 700px) 45vw, 28vh" width="800" height="707" alt="" loading="lazy" decoding="async" />
-              <img class="marquee-letter" src="assets/samples/mum-800.webp" srcset="assets/samples/mum-480.webp 480w, assets/samples/mum-800.webp 800w" sizes="(max-width: 700px) 45vw, 28vh" width="800" height="317" alt="" loading="lazy" decoding="async" />
-              <img class="marquee-letter" src="assets/samples/heart-800.webp" srcset="assets/samples/heart-480.webp 480w, assets/samples/heart-800.webp 800w" sizes="(max-width: 700px) 45vw, 28vh" width="800" height="800" alt="" loading="lazy" decoding="async" />
-              <img class="marquee-letter" src="assets/samples/kilimanjaro-800.webp" srcset="assets/samples/kilimanjaro-480.webp 480w, assets/samples/kilimanjaro-640.webp 640w, assets/samples/kilimanjaro-800.webp 800w" sizes="(max-width: 700px) 45vw, 28vh" width="800" height="723" alt="" loading="lazy" decoding="async" />
-              <img class="marquee-letter" src="assets/samples/family-800.webp?v=2" srcset="assets/samples/family-480.webp?v=2 480w, assets/samples/family-800.webp?v=2 800w, assets/samples/family-1600.webp?v=2 1024w" sizes="(max-width: 700px) 45vw, 88vh" width="1024" height="267" alt="" loading="lazy" decoding="async" />
-              <img class="marquee-letter" src="assets/samples/liz-800.webp" srcset="assets/samples/liz-480.webp 480w, assets/samples/liz-800.webp 800w" sizes="(max-width: 700px) 45vw, 28vh" width="800" height="451" alt="" loading="lazy" decoding="async" />
-              <img class="marquee-letter" src="assets/samples/son-800.webp" srcset="assets/samples/son-480.webp 480w, assets/samples/son-800.webp 800w" sizes="(max-width: 700px) 45vw, 28vh" width="800" height="347" alt="" loading="lazy" decoding="async" />
-              <img class="marquee-letter" src="assets/samples/18-800.webp" srcset="assets/samples/18-480.webp 480w, assets/samples/18-800.webp 800w" sizes="(max-width: 700px) 45vw, 28vh" width="800" height="707" alt="" loading="lazy" decoding="async" />
-              <img class="marquee-letter" src="assets/samples/mum-800.webp" srcset="assets/samples/mum-480.webp 480w, assets/samples/mum-800.webp 800w" sizes="(max-width: 700px) 45vw, 28vh" width="800" height="317" alt="" loading="lazy" decoding="async" />
-              <img class="marquee-letter" src="assets/samples/heart-800.webp" srcset="assets/samples/heart-480.webp 480w, assets/samples/heart-800.webp 800w" sizes="(max-width: 700px) 45vw, 28vh" width="800" height="800" alt="" loading="lazy" decoding="async" />
-              <img class="marquee-letter" src="assets/samples/kilimanjaro-800.webp" srcset="assets/samples/kilimanjaro-480.webp 480w, assets/samples/kilimanjaro-640.webp 640w, assets/samples/kilimanjaro-800.webp 800w" sizes="(max-width: 700px) 45vw, 28vh" width="800" height="723" alt="" loading="lazy" decoding="async" />
-              <img class="marquee-letter" src="assets/samples/family-800.webp?v=2" srcset="assets/samples/family-480.webp?v=2 480w, assets/samples/family-800.webp?v=2 800w, assets/samples/family-1600.webp?v=2 1024w" sizes="(max-width: 700px) 45vw, 88vh" width="1024" height="267" alt="" loading="lazy" decoding="async" />
-              <img class="marquee-letter" src="assets/samples/liz-800.webp" srcset="assets/samples/liz-480.webp 480w, assets/samples/liz-800.webp 800w" sizes="(max-width: 700px) 45vw, 28vh" width="800" height="451" alt="" loading="lazy" decoding="async" />
-            </div>
-          </div>
-        </div>
-        <div class="marquee-row marquee-row--ltr">
-          <div class="marquee-track">
-            <div class="marquee-set">
-              <img class="marquee-letter" src="assets/samples/liz-800.webp" srcset="assets/samples/liz-480.webp 480w, assets/samples/liz-800.webp 800w" sizes="(max-width: 700px) 45vw, 28vh" width="800" height="451" alt="" loading="eager" decoding="async" />
-              <img class="marquee-letter" src="assets/samples/heart-800.webp" srcset="assets/samples/heart-480.webp 480w, assets/samples/heart-800.webp 800w" sizes="(max-width: 700px) 45vw, 28vh" width="800" height="800" alt="" loading="eager" decoding="async" />
-              <img class="marquee-letter" src="assets/samples/18-800.webp" srcset="assets/samples/18-480.webp 480w, assets/samples/18-800.webp 800w" sizes="(max-width: 700px) 45vw, 28vh" width="800" height="707" alt="" loading="eager" decoding="async" />
-              <img class="marquee-letter" src="assets/samples/kilimanjaro-800.webp" srcset="assets/samples/kilimanjaro-480.webp 480w, assets/samples/kilimanjaro-640.webp 640w, assets/samples/kilimanjaro-800.webp 800w" sizes="(max-width: 700px) 45vw, 28vh" width="800" height="723" alt="" loading="eager" decoding="async" />
-              <img class="marquee-letter" src="assets/samples/family-800.webp?v=2" srcset="assets/samples/family-480.webp?v=2 480w, assets/samples/family-800.webp?v=2 800w, assets/samples/family-1600.webp?v=2 1024w" sizes="(max-width: 700px) 45vw, 88vh" width="1024" height="267" alt="" loading="eager" decoding="async" />
-              <img class="marquee-letter" src="assets/samples/son-800.webp" srcset="assets/samples/son-480.webp 480w, assets/samples/son-800.webp 800w" sizes="(max-width: 700px) 45vw, 28vh" width="800" height="347" alt="" loading="eager" decoding="async" />
-              <img class="marquee-letter" src="assets/samples/mum-800.webp" srcset="assets/samples/mum-480.webp 480w, assets/samples/mum-800.webp 800w" sizes="(max-width: 700px) 45vw, 28vh" width="800" height="317" alt="" loading="eager" decoding="async" />
-              <img class="marquee-letter" src="assets/samples/liz-800.webp" srcset="assets/samples/liz-480.webp 480w, assets/samples/liz-800.webp 800w" sizes="(max-width: 700px) 45vw, 28vh" width="800" height="451" alt="" loading="eager" decoding="async" />
-              <img class="marquee-letter" src="assets/samples/heart-800.webp" srcset="assets/samples/heart-480.webp 480w, assets/samples/heart-800.webp 800w" sizes="(max-width: 700px) 45vw, 28vh" width="800" height="800" alt="" loading="eager" decoding="async" />
-              <img class="marquee-letter" src="assets/samples/18-800.webp" srcset="assets/samples/18-480.webp 480w, assets/samples/18-800.webp 800w" sizes="(max-width: 700px) 45vw, 28vh" width="800" height="707" alt="" loading="eager" decoding="async" />
-              <img class="marquee-letter" src="assets/samples/kilimanjaro-800.webp" srcset="assets/samples/kilimanjaro-480.webp 480w, assets/samples/kilimanjaro-640.webp 640w, assets/samples/kilimanjaro-800.webp 800w" sizes="(max-width: 700px) 45vw, 28vh" width="800" height="723" alt="" loading="eager" decoding="async" />
-              <img class="marquee-letter" src="assets/samples/family-800.webp?v=2" srcset="assets/samples/family-480.webp?v=2 480w, assets/samples/family-800.webp?v=2 800w, assets/samples/family-1600.webp?v=2 1024w" sizes="(max-width: 700px) 45vw, 88vh" width="1024" height="267" alt="" loading="eager" decoding="async" />
-              <img class="marquee-letter" src="assets/samples/son-800.webp" srcset="assets/samples/son-480.webp 480w, assets/samples/son-800.webp 800w" sizes="(max-width: 700px) 45vw, 28vh" width="800" height="347" alt="" loading="eager" decoding="async" />
-              <img class="marquee-letter" src="assets/samples/mum-800.webp" srcset="assets/samples/mum-480.webp 480w, assets/samples/mum-800.webp 800w" sizes="(max-width: 700px) 45vw, 28vh" width="800" height="317" alt="" loading="eager" decoding="async" />
-            </div>
-            <div class="marquee-set" aria-hidden="true">
-              <img class="marquee-letter" src="assets/samples/liz-800.webp" srcset="assets/samples/liz-480.webp 480w, assets/samples/liz-800.webp 800w" sizes="(max-width: 700px) 45vw, 28vh" width="800" height="451" alt="" loading="lazy" decoding="async" />
-              <img class="marquee-letter" src="assets/samples/heart-800.webp" srcset="assets/samples/heart-480.webp 480w, assets/samples/heart-800.webp 800w" sizes="(max-width: 700px) 45vw, 28vh" width="800" height="800" alt="" loading="lazy" decoding="async" />
-              <img class="marquee-letter" src="assets/samples/18-800.webp" srcset="assets/samples/18-480.webp 480w, assets/samples/18-800.webp 800w" sizes="(max-width: 700px) 45vw, 28vh" width="800" height="707" alt="" loading="lazy" decoding="async" />
-              <img class="marquee-letter" src="assets/samples/kilimanjaro-800.webp" srcset="assets/samples/kilimanjaro-480.webp 480w, assets/samples/kilimanjaro-640.webp 640w, assets/samples/kilimanjaro-800.webp 800w" sizes="(max-width: 700px) 45vw, 28vh" width="800" height="723" alt="" loading="lazy" decoding="async" />
-              <img class="marquee-letter" src="assets/samples/family-800.webp?v=2" srcset="assets/samples/family-480.webp?v=2 480w, assets/samples/family-800.webp?v=2 800w, assets/samples/family-1600.webp?v=2 1024w" sizes="(max-width: 700px) 45vw, 88vh" width="1024" height="267" alt="" loading="lazy" decoding="async" />
-              <img class="marquee-letter" src="assets/samples/son-800.webp" srcset="assets/samples/son-480.webp 480w, assets/samples/son-800.webp 800w" sizes="(max-width: 700px) 45vw, 28vh" width="800" height="347" alt="" loading="lazy" decoding="async" />
-              <img class="marquee-letter" src="assets/samples/mum-800.webp" srcset="assets/samples/mum-480.webp 480w, assets/samples/mum-800.webp 800w" sizes="(max-width: 700px) 45vw, 28vh" width="800" height="317" alt="" loading="lazy" decoding="async" />
-              <img class="marquee-letter" src="assets/samples/liz-800.webp" srcset="assets/samples/liz-480.webp 480w, assets/samples/liz-800.webp 800w" sizes="(max-width: 700px) 45vw, 28vh" width="800" height="451" alt="" loading="lazy" decoding="async" />
-              <img class="marquee-letter" src="assets/samples/heart-800.webp" srcset="assets/samples/heart-480.webp 480w, assets/samples/heart-800.webp 800w" sizes="(max-width: 700px) 45vw, 28vh" width="800" height="800" alt="" loading="lazy" decoding="async" />
-              <img class="marquee-letter" src="assets/samples/18-800.webp" srcset="assets/samples/18-480.webp 480w, assets/samples/18-800.webp 800w" sizes="(max-width: 700px) 45vw, 28vh" width="800" height="707" alt="" loading="lazy" decoding="async" />
-              <img class="marquee-letter" src="assets/samples/kilimanjaro-800.webp" srcset="assets/samples/kilimanjaro-480.webp 480w, assets/samples/kilimanjaro-640.webp 640w, assets/samples/kilimanjaro-800.webp 800w" sizes="(max-width: 700px) 45vw, 28vh" width="800" height="723" alt="" loading="lazy" decoding="async" />
-              <img class="marquee-letter" src="assets/samples/family-800.webp?v=2" srcset="assets/samples/family-480.webp?v=2 480w, assets/samples/family-800.webp?v=2 800w, assets/samples/family-1600.webp?v=2 1024w" sizes="(max-width: 700px) 45vw, 88vh" width="1024" height="267" alt="" loading="lazy" decoding="async" />
-              <img class="marquee-letter" src="assets/samples/son-800.webp" srcset="assets/samples/son-480.webp 480w, assets/samples/son-800.webp 800w" sizes="(max-width: 700px) 45vw, 28vh" width="800" height="347" alt="" loading="lazy" decoding="async" />
-              <img class="marquee-letter" src="assets/samples/mum-800.webp" srcset="assets/samples/mum-480.webp 480w, assets/samples/mum-800.webp 800w" sizes="(max-width: 700px) 45vw, 28vh" width="800" height="317" alt="" loading="lazy" decoding="async" />
-            </div>
-          </div>
-        </div>
-        <div class="marquee-row marquee-row--rtl">
-          <div class="marquee-track">
-            <div class="marquee-set">
-              <img class="marquee-letter" src="assets/samples/mum-800.webp" srcset="assets/samples/mum-480.webp 480w, assets/samples/mum-800.webp 800w" sizes="(max-width: 700px) 45vw, 28vh" width="800" height="317" alt="" loading="lazy" decoding="async" />
-              <img class="marquee-letter" src="assets/samples/son-800.webp" srcset="assets/samples/son-480.webp 480w, assets/samples/son-800.webp 800w" sizes="(max-width: 700px) 45vw, 28vh" width="800" height="347" alt="" loading="lazy" decoding="async" />
-              <img class="marquee-letter" src="assets/samples/heart-800.webp" srcset="assets/samples/heart-480.webp 480w, assets/samples/heart-800.webp 800w" sizes="(max-width: 700px) 45vw, 28vh" width="800" height="800" alt="" loading="lazy" decoding="async" />
-              <img class="marquee-letter" src="assets/samples/liz-800.webp" srcset="assets/samples/liz-480.webp 480w, assets/samples/liz-800.webp 800w" sizes="(max-width: 700px) 45vw, 28vh" width="800" height="451" alt="" loading="lazy" decoding="async" />
-              <img class="marquee-letter" src="assets/samples/18-800.webp" srcset="assets/samples/18-480.webp 480w, assets/samples/18-800.webp 800w" sizes="(max-width: 700px) 45vw, 28vh" width="800" height="707" alt="" loading="lazy" decoding="async" />
-              <img class="marquee-letter" src="assets/samples/kilimanjaro-800.webp" srcset="assets/samples/kilimanjaro-480.webp 480w, assets/samples/kilimanjaro-640.webp 640w, assets/samples/kilimanjaro-800.webp 800w" sizes="(max-width: 700px) 45vw, 28vh" width="800" height="723" alt="" loading="lazy" decoding="async" />
-              <img class="marquee-letter" src="assets/samples/family-800.webp?v=2" srcset="assets/samples/family-480.webp?v=2 480w, assets/samples/family-800.webp?v=2 800w, assets/samples/family-1600.webp?v=2 1024w" sizes="(max-width: 700px) 45vw, 88vh" width="1024" height="267" alt="" loading="lazy" decoding="async" />
-              <img class="marquee-letter" src="assets/samples/mum-800.webp" srcset="assets/samples/mum-480.webp 480w, assets/samples/mum-800.webp 800w" sizes="(max-width: 700px) 45vw, 28vh" width="800" height="317" alt="" loading="lazy" decoding="async" />
-              <img class="marquee-letter" src="assets/samples/son-800.webp" srcset="assets/samples/son-480.webp 480w, assets/samples/son-800.webp 800w" sizes="(max-width: 700px) 45vw, 28vh" width="800" height="347" alt="" loading="lazy" decoding="async" />
-              <img class="marquee-letter" src="assets/samples/heart-800.webp" srcset="assets/samples/heart-480.webp 480w, assets/samples/heart-800.webp 800w" sizes="(max-width: 700px) 45vw, 28vh" width="800" height="800" alt="" loading="lazy" decoding="async" />
-              <img class="marquee-letter" src="assets/samples/liz-800.webp" srcset="assets/samples/liz-480.webp 480w, assets/samples/liz-800.webp 800w" sizes="(max-width: 700px) 45vw, 28vh" width="800" height="451" alt="" loading="lazy" decoding="async" />
-              <img class="marquee-letter" src="assets/samples/18-800.webp" srcset="assets/samples/18-480.webp 480w, assets/samples/18-800.webp 800w" sizes="(max-width: 700px) 45vw, 28vh" width="800" height="707" alt="" loading="lazy" decoding="async" />
-              <img class="marquee-letter" src="assets/samples/kilimanjaro-800.webp" srcset="assets/samples/kilimanjaro-480.webp 480w, assets/samples/kilimanjaro-640.webp 640w, assets/samples/kilimanjaro-800.webp 800w" sizes="(max-width: 700px) 45vw, 28vh" width="800" height="723" alt="" loading="lazy" decoding="async" />
-              <img class="marquee-letter" src="assets/samples/family-800.webp?v=2" srcset="assets/samples/family-480.webp?v=2 480w, assets/samples/family-800.webp?v=2 800w, assets/samples/family-1600.webp?v=2 1024w" sizes="(max-width: 700px) 45vw, 88vh" width="1024" height="267" alt="" loading="lazy" decoding="async" />
-            </div>
-            <div class="marquee-set" aria-hidden="true">
-              <img class="marquee-letter" src="assets/samples/mum-800.webp" srcset="assets/samples/mum-480.webp 480w, assets/samples/mum-800.webp 800w" sizes="(max-width: 700px) 45vw, 28vh" width="800" height="317" alt="" loading="lazy" decoding="async" />
-              <img class="marquee-letter" src="assets/samples/son-800.webp" srcset="assets/samples/son-480.webp 480w, assets/samples/son-800.webp 800w" sizes="(max-width: 700px) 45vw, 28vh" width="800" height="347" alt="" loading="lazy" decoding="async" />
-              <img class="marquee-letter" src="assets/samples/heart-800.webp" srcset="assets/samples/heart-480.webp 480w, assets/samples/heart-800.webp 800w" sizes="(max-width: 700px) 45vw, 28vh" width="800" height="800" alt="" loading="lazy" decoding="async" />
-              <img class="marquee-letter" src="assets/samples/liz-800.webp" srcset="assets/samples/liz-480.webp 480w, assets/samples/liz-800.webp 800w" sizes="(max-width: 700px) 45vw, 28vh" width="800" height="451" alt="" loading="lazy" decoding="async" />
-              <img class="marquee-letter" src="assets/samples/18-800.webp" srcset="assets/samples/18-480.webp 480w, assets/samples/18-800.webp 800w" sizes="(max-width: 700px) 45vw, 28vh" width="800" height="707" alt="" loading="lazy" decoding="async" />
-              <img class="marquee-letter" src="assets/samples/kilimanjaro-800.webp" srcset="assets/samples/kilimanjaro-480.webp 480w, assets/samples/kilimanjaro-640.webp 640w, assets/samples/kilimanjaro-800.webp 800w" sizes="(max-width: 700px) 45vw, 28vh" width="800" height="723" alt="" loading="lazy" decoding="async" />
-              <img class="marquee-letter" src="assets/samples/family-800.webp?v=2" srcset="assets/samples/family-480.webp?v=2 480w, assets/samples/family-800.webp?v=2 800w, assets/samples/family-1600.webp?v=2 1024w" sizes="(max-width: 700px) 45vw, 88vh" width="1024" height="267" alt="" loading="lazy" decoding="async" />
-              <img class="marquee-letter" src="assets/samples/mum-800.webp" srcset="assets/samples/mum-480.webp 480w, assets/samples/mum-800.webp 800w" sizes="(max-width: 700px) 45vw, 28vh" width="800" height="317" alt="" loading="lazy" decoding="async" />
-              <img class="marquee-letter" src="assets/samples/son-800.webp" srcset="assets/samples/son-480.webp 480w, assets/samples/son-800.webp 800w" sizes="(max-width: 700px) 45vw, 28vh" width="800" height="347" alt="" loading="lazy" decoding="async" />
-              <img class="marquee-letter" src="assets/samples/heart-800.webp" srcset="assets/samples/heart-480.webp 480w, assets/samples/heart-800.webp 800w" sizes="(max-width: 700px) 45vw, 28vh" width="800" height="800" alt="" loading="lazy" decoding="async" />
-              <img class="marquee-letter" src="assets/samples/liz-800.webp" srcset="assets/samples/liz-480.webp 480w, assets/samples/liz-800.webp 800w" sizes="(max-width: 700px) 45vw, 28vh" width="800" height="451" alt="" loading="lazy" decoding="async" />
-              <img class="marquee-letter" src="assets/samples/18-800.webp" srcset="assets/samples/18-480.webp 480w, assets/samples/18-800.webp 800w" sizes="(max-width: 700px) 45vw, 28vh" width="800" height="707" alt="" loading="lazy" decoding="async" />
-              <img class="marquee-letter" src="assets/samples/kilimanjaro-800.webp" srcset="assets/samples/kilimanjaro-480.webp 480w, assets/samples/kilimanjaro-640.webp 640w, assets/samples/kilimanjaro-800.webp 800w" sizes="(max-width: 700px) 45vw, 28vh" width="800" height="723" alt="" loading="lazy" decoding="async" />
-              <img class="marquee-letter" src="assets/samples/family-800.webp?v=2" srcset="assets/samples/family-480.webp?v=2 480w, assets/samples/family-800.webp?v=2 800w, assets/samples/family-1600.webp?v=2 1024w" sizes="(max-width: 700px) 45vw, 88vh" width="1024" height="267" alt="" loading="lazy" decoding="async" />
-            </div>
-          </div>
-        </div>
-        <div class="marquee-row marquee-row--ltr">
-          <div class="marquee-track">
-            <div class="marquee-set">
-              <img class="marquee-letter" src="assets/samples/kilimanjaro-800.webp" srcset="assets/samples/kilimanjaro-480.webp 480w, assets/samples/kilimanjaro-640.webp 640w, assets/samples/kilimanjaro-800.webp 800w" sizes="(max-width: 700px) 45vw, 28vh" width="800" height="723" alt="" loading="lazy" decoding="async" />
-              <img class="marquee-letter" src="assets/samples/family-800.webp?v=2" srcset="assets/samples/family-480.webp?v=2 480w, assets/samples/family-800.webp?v=2 800w, assets/samples/family-1600.webp?v=2 1024w" sizes="(max-width: 700px) 45vw, 88vh" width="1024" height="267" alt="" loading="lazy" decoding="async" />
-              <img class="marquee-letter" src="assets/samples/18-800.webp" srcset="assets/samples/18-480.webp 480w, assets/samples/18-800.webp 800w" sizes="(max-width: 700px) 45vw, 28vh" width="800" height="707" alt="" loading="lazy" decoding="async" />
-              <img class="marquee-letter" src="assets/samples/liz-800.webp" srcset="assets/samples/liz-480.webp 480w, assets/samples/liz-800.webp 800w" sizes="(max-width: 700px) 45vw, 28vh" width="800" height="451" alt="" loading="lazy" decoding="async" />
-              <img class="marquee-letter" src="assets/samples/heart-800.webp" srcset="assets/samples/heart-480.webp 480w, assets/samples/heart-800.webp 800w" sizes="(max-width: 700px) 45vw, 28vh" width="800" height="800" alt="" loading="lazy" decoding="async" />
-              <img class="marquee-letter" src="assets/samples/mum-800.webp" srcset="assets/samples/mum-480.webp 480w, assets/samples/mum-800.webp 800w" sizes="(max-width: 700px) 45vw, 28vh" width="800" height="317" alt="" loading="lazy" decoding="async" />
-              <img class="marquee-letter" src="assets/samples/son-800.webp" srcset="assets/samples/son-480.webp 480w, assets/samples/son-800.webp 800w" sizes="(max-width: 700px) 45vw, 28vh" width="800" height="347" alt="" loading="lazy" decoding="async" />
-              <img class="marquee-letter" src="assets/samples/kilimanjaro-800.webp" srcset="assets/samples/kilimanjaro-480.webp 480w, assets/samples/kilimanjaro-640.webp 640w, assets/samples/kilimanjaro-800.webp 800w" sizes="(max-width: 700px) 45vw, 28vh" width="800" height="723" alt="" loading="lazy" decoding="async" />
-              <img class="marquee-letter" src="assets/samples/family-800.webp?v=2" srcset="assets/samples/family-480.webp?v=2 480w, assets/samples/family-800.webp?v=2 800w, assets/samples/family-1600.webp?v=2 1024w" sizes="(max-width: 700px) 45vw, 88vh" width="1024" height="267" alt="" loading="lazy" decoding="async" />
-              <img class="marquee-letter" src="assets/samples/18-800.webp" srcset="assets/samples/18-480.webp 480w, assets/samples/18-800.webp 800w" sizes="(max-width: 700px) 45vw, 28vh" width="800" height="707" alt="" loading="lazy" decoding="async" />
-              <img class="marquee-letter" src="assets/samples/liz-800.webp" srcset="assets/samples/liz-480.webp 480w, assets/samples/liz-800.webp 800w" sizes="(max-width: 700px) 45vw, 28vh" width="800" height="451" alt="" loading="lazy" decoding="async" />
-              <img class="marquee-letter" src="assets/samples/heart-800.webp" srcset="assets/samples/heart-480.webp 480w, assets/samples/heart-800.webp 800w" sizes="(max-width: 700px) 45vw, 28vh" width="800" height="800" alt="" loading="lazy" decoding="async" />
-              <img class="marquee-letter" src="assets/samples/mum-800.webp" srcset="assets/samples/mum-480.webp 480w, assets/samples/mum-800.webp 800w" sizes="(max-width: 700px) 45vw, 28vh" width="800" height="317" alt="" loading="lazy" decoding="async" />
-              <img class="marquee-letter" src="assets/samples/son-800.webp" srcset="assets/samples/son-480.webp 480w, assets/samples/son-800.webp 800w" sizes="(max-width: 700px) 45vw, 28vh" width="800" height="347" alt="" loading="lazy" decoding="async" />
-            </div>
-            <div class="marquee-set" aria-hidden="true">
-              <img class="marquee-letter" src="assets/samples/kilimanjaro-800.webp" srcset="assets/samples/kilimanjaro-480.webp 480w, assets/samples/kilimanjaro-640.webp 640w, assets/samples/kilimanjaro-800.webp 800w" sizes="(max-width: 700px) 45vw, 28vh" width="800" height="723" alt="" loading="lazy" decoding="async" />
-              <img class="marquee-letter" src="assets/samples/family-800.webp?v=2" srcset="assets/samples/family-480.webp?v=2 480w, assets/samples/family-800.webp?v=2 800w, assets/samples/family-1600.webp?v=2 1024w" sizes="(max-width: 700px) 45vw, 88vh" width="1024" height="267" alt="" loading="lazy" decoding="async" />
-              <img class="marquee-letter" src="assets/samples/18-800.webp" srcset="assets/samples/18-480.webp 480w, assets/samples/18-800.webp 800w" sizes="(max-width: 700px) 45vw, 28vh" width="800" height="707" alt="" loading="lazy" decoding="async" />
-              <img class="marquee-letter" src="assets/samples/liz-800.webp" srcset="assets/samples/liz-480.webp 480w, assets/samples/liz-800.webp 800w" sizes="(max-width: 700px) 45vw, 28vh" width="800" height="451" alt="" loading="lazy" decoding="async" />
-              <img class="marquee-letter" src="assets/samples/heart-800.webp" srcset="assets/samples/heart-480.webp 480w, assets/samples/heart-800.webp 800w" sizes="(max-width: 700px) 45vw, 28vh" width="800" height="800" alt="" loading="lazy" decoding="async" />
-              <img class="marquee-letter" src="assets/samples/mum-800.webp" srcset="assets/samples/mum-480.webp 480w, assets/samples/mum-800.webp 800w" sizes="(max-width: 700px) 45vw, 28vh" width="800" height="317" alt="" loading="lazy" decoding="async" />
-              <img class="marquee-letter" src="assets/samples/son-800.webp" srcset="assets/samples/son-480.webp 480w, assets/samples/son-800.webp 800w" sizes="(max-width: 700px) 45vw, 28vh" width="800" height="347" alt="" loading="lazy" decoding="async" />
-              <img class="marquee-letter" src="assets/samples/kilimanjaro-800.webp" srcset="assets/samples/kilimanjaro-480.webp 480w, assets/samples/kilimanjaro-640.webp 640w, assets/samples/kilimanjaro-800.webp 800w" sizes="(max-width: 700px) 45vw, 28vh" width="800" height="723" alt="" loading="lazy" decoding="async" />
-              <img class="marquee-letter" src="assets/samples/family-800.webp?v=2" srcset="assets/samples/family-480.webp?v=2 480w, assets/samples/family-800.webp?v=2 800w, assets/samples/family-1600.webp?v=2 1024w" sizes="(max-width: 700px) 45vw, 88vh" width="1024" height="267" alt="" loading="lazy" decoding="async" />
-              <img class="marquee-letter" src="assets/samples/18-800.webp" srcset="assets/samples/18-480.webp 480w, assets/samples/18-800.webp 800w" sizes="(max-width: 700px) 45vw, 28vh" width="800" height="707" alt="" loading="lazy" decoding="async" />
-              <img class="marquee-letter" src="assets/samples/liz-800.webp" srcset="assets/samples/liz-480.webp 480w, assets/samples/liz-800.webp 800w" sizes="(max-width: 700px) 45vw, 28vh" width="800" height="451" alt="" loading="lazy" decoding="async" />
-              <img class="marquee-letter" src="assets/samples/heart-800.webp" srcset="assets/samples/heart-480.webp 480w, assets/samples/heart-800.webp 800w" sizes="(max-width: 700px) 45vw, 28vh" width="800" height="800" alt="" loading="lazy" decoding="async" />
-              <img class="marquee-letter" src="assets/samples/mum-800.webp" srcset="assets/samples/mum-480.webp 480w, assets/samples/mum-800.webp 800w" sizes="(max-width: 700px) 45vw, 28vh" width="800" height="317" alt="" loading="lazy" decoding="async" />
-              <img class="marquee-letter" src="assets/samples/son-800.webp" srcset="assets/samples/son-480.webp 480w, assets/samples/son-800.webp 800w" sizes="(max-width: 700px) 45vw, 28vh" width="800" height="347" alt="" loading="lazy" decoding="async" />
-            </div>
-          </div>
+    <section class="hero" aria-label="Photo collage letters spelling MUM">
+      <img
+        class="hero-photo"
+        src="assets/hero/mum-hanging.jpg"
+        width="1024"
+        height="833"
+        alt="A woman hanging photo collage letters spelling MUM on a living room wall"
+        decoding="async"
+        fetchpriority="high"
+      />
+      <div class="hero-points">
+        <div class="hero-points-track is-spread">
+          <ul class="hero-points-set">
+            <li>Printed directly onto high-quality 9mm MDF</li>
+            <li>No holes, hang with included magnetic strips</li>
+            <li>Celebrate with any combination of our <span id="shape-count">40 shapes</span></li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <section class="statement" id="statement" aria-label="Statement">
-      <div class="statement-inner">
-        <p class="statement-text" id="statement-text">
-          Captured memories, treasured forever.
-        </p>
+    <section class="software" id="software" aria-labelledby="software-heading">
+      <div class="software-frame">
+        <img
+          class="software-photo"
+          src="assets/hero/software.jpg?v=2"
+          width="4096"
+          height="1368"
+          alt="A desk with a monitor showing photos being arranged inside a letter S"
+          decoding="async"
+        />
+        <div class="software-card">
+          <h2 class="software-heading" id="software-heading">Customise your shapes</h2>
+          <ul class="software-points">
+            <li>Online using our free, easy to use software</li>
+            <li>Arrange, re-arrange, crop, zoom, and rotate until it&rsquo;s perfect</li>
+            <li>Visualise your design before you pay and send to print</li>
+          </ul>
+          <a class="btn software-btn" href="https://app.pictureletters.com/account/create">Choose your shapes</a>
+        </div>
       </div>
     </section>
 
     <section class="tiles-zone" id="occasions" aria-label="Occasions">
       <div class="tiles-pin">
         <div class="tiles-inner">
-          <p class="tiles-intro reveal-text" id="tiles-intro">
-            Designed for&hellip;
-          </p>
+          <div class="tiles-lead">
+            <p class="tiles-intro reveal-text" id="tiles-intro">
+              Designed for&hellip;
+            </p>
+            <p class="tiles-lead-text">So many pictures, and so little space. Make the most of telling your story with pictures by creating a custom collage on a shape that celebrates the moment, for any occasion.</p>
+          </div>
           <div class="tiles-grid">
-            <article class="tile">
+            <a class="tile" href="funerals.html">
               <div class="tile-photo-wrap">
                 <img
                   class="tile-photo"
                   src="assets/tiles/funerals-640.webp?v=3"
                   srcset="assets/tiles/funerals-400.webp?v=3 400w, assets/tiles/funerals-640.webp?v=3 640w, assets/tiles/funerals-800.webp?v=3 800w, assets/tiles/funerals-1024.webp?v=3 1024w"
-                  sizes="(max-width: 700px) 92vw, (max-width: 1100px) 45vw, 280px"
+                  sizes="(max-width: 540px) 92vw, (max-width: 900px) 46vw, 32vw"
                   width="1024"
                   height="683"
                   alt="Photo collage letters spelling MUM, displayed on a stand inside a hearse"
@@ -230,31 +120,31 @@
               </div>
               <h2 class="tile-heading">Funerals &amp; Tributes</h2>
               <p class="tile-text">Giving those paying their respects a reason to smile at &ldquo;the time when we&hellip;&rdquo;, and a nice keepsake afterwards too.</p>
-            </article>
-            <article class="tile">
+            </a>
+            <a class="tile" href="birthdays.html">
               <div class="tile-photo-wrap">
                 <img
                   class="tile-photo"
-                  src="assets/tiles/birthdays-640.webp?v=2"
-                  srcset="assets/tiles/birthdays-400.webp?v=2 400w, assets/tiles/birthdays-640.webp?v=2 640w, assets/tiles/birthdays-800.webp?v=2 800w, assets/tiles/birthdays-1024.webp?v=2 1024w"
-                  sizes="(max-width: 700px) 92vw, (max-width: 1100px) 45vw, 280px"
+                  src="assets/tiles/birthdays-640.webp?v=3"
+                  srcset="assets/tiles/birthdays-400.webp?v=3 400w, assets/tiles/birthdays-640.webp?v=3 640w, assets/tiles/birthdays-800.webp?v=3 800w, assets/tiles/birthdays-1024.webp?v=3 1024w"
+                  sizes="(max-width: 540px) 92vw, (max-width: 900px) 46vw, 32vw"
                   width="1024"
-                  height="708"
-                  alt=""
+                  height="743"
+                  alt="Photo collage numbers spelling 30 on a mantelpiece"
                   loading="lazy"
                   decoding="async"
                 />
               </div>
               <h2 class="tile-heading">Birthdays</h2>
               <p class="tile-text">A present that represents how far they&rsquo;ve come, painting their years in photos, whether they&rsquo;re 5 or 50.</p>
-            </article>
-            <article class="tile">
+            </a>
+            <a class="tile" href="weddings.html">
               <div class="tile-photo-wrap">
                 <img
                   class="tile-photo"
                   src="assets/tiles/weddings-640.webp?v=3"
                   srcset="assets/tiles/weddings-400.webp?v=3 400w, assets/tiles/weddings-640.webp?v=3 640w, assets/tiles/weddings-800.webp?v=3 800w, assets/tiles/weddings-1024.webp?v=3 1024w"
-                  sizes="(max-width: 700px) 92vw, (max-width: 1100px) 45vw, 280px"
+                  sizes="(max-width: 540px) 92vw, (max-width: 900px) 46vw, 32vw"
                   width="1024"
                   height="683"
                   alt="Photo collage letters spelling MR &amp; MRS on a table at a wedding"
@@ -264,14 +154,14 @@
               </div>
               <h2 class="tile-heading">Weddings</h2>
               <p class="tile-text">From the day they first met to the proposal, capture the happy couple&rsquo;s photos on a heart, a &ldquo;Mr &amp; Mrs&rdquo;, or just their names.</p>
-            </article>
-            <article class="tile">
+            </a>
+            <a class="tile" href="just-because.html">
               <div class="tile-photo-wrap">
                 <img
                   class="tile-photo"
                   src="assets/tiles/just-because-640.webp?v=3"
                   srcset="assets/tiles/just-because-400.webp?v=3 400w, assets/tiles/just-because-640.webp?v=3 640w, assets/tiles/just-because-800.webp?v=3 800w, assets/tiles/just-because-845.webp?v=3 845w"
-                  sizes="(max-width: 700px) 92vw, (max-width: 1100px) 45vw, 280px"
+                  sizes="(max-width: 540px) 92vw, (max-width: 900px) 46vw, 32vw"
                   width="845"
                   height="563"
                   alt="Photo collage letters spelling FAMILY, mounted on a wall"
@@ -281,82 +171,89 @@
               </div>
               <h2 class="tile-heading">Just Because</h2>
               <p class="tile-text">We don&rsquo;t always need a celebration to celebrate. So put family photos on FAMILY letters and hang them on your wall. Or make each child&rsquo;s initial and hang it on their door.</p>
-            </article>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="features" id="features" aria-label="Key points">
-      <ul class="features-grid">
-        <li class="feature">
-          <svg class="feature-tick" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <p class="feature-text"><span class="feature-title">Personalised</span> &mdash; choose the letters, the photos, and the layout</p>
-        </li>
-        <li class="feature">
-          <svg class="feature-tick" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <p class="feature-text"><span class="feature-title">Solid &amp; Lasting</span> &mdash; made from melamine-coated 12mm MDF</p>
-        </li>
-        <li class="feature">
-          <svg class="feature-tick" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <p class="feature-text"><span class="feature-title">All Occasions</span> &mdash; letters, numbers, shapes, or request a shape</p>
-        </li>
-      </ul>
-    </section>
-
-    <section class="testimonials" id="testimonials" aria-label="Testimonials" hidden>
-      <div class="testimonials-viewport" id="testimonials-viewport">
-        <div class="testimonials-track" id="testimonials-track">
-          <figure class="testimonial-card" data-index="0">
-            <blockquote class="testimonial-quote">&ldquo;We had MUM spelled out in photos at the funeral. People were coming up to us all day saying they&rsquo;d never seen anything like it. She would have loved it.&rdquo;</blockquote>
-            <figcaption class="testimonial-cite">Sarah, ordered for her mother&rsquo;s funeral</figcaption>
-          </figure>
-          <figure class="testimonial-card" data-index="1">
-            <blockquote class="testimonial-quote">&ldquo;Mr &amp; Mrs full of our favourite photos was a highlight at our wedding. We kept seeing guests stopping by and smiling at the photos.&rdquo;</blockquote>
-            <figcaption class="testimonial-cite">Tom, ordered for his wedding</figcaption>
-          </figure>
-          <figure class="testimonial-card" data-index="2">
-            <blockquote class="testimonial-quote">&ldquo;We just wanted to celebrate our family with our favourite photos, and having the letters FAMILY hung up in our hallway is a perfect conversation starter. Plus it always makes me smile when I come home and catch a glimpse of a happy memory!&rdquo;</blockquote>
-            <figcaption class="testimonial-cite">Chris, ordered for their home</figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <section class="action" id="action" aria-label="Get started">
-      <div class="action-inner">
-        <h2 class="action-heading">
-          Ready to make your <span class="action-brand">Picture Letters</span>?
-        </h2>
-        <ol class="action-steps">
-          <li class="action-step">
-            <h3 class="action-step-heading">Choose your shapes</h3>
-            <p class="action-step-text">Letters, numbers, symbols, or a special request?</p>
-          </li>
-          <li class="action-step">
-            <h3 class="action-step-heading">Collect your Photos</h3>
-            <p class="action-step-text">Use your shareable link to collect from family and friends, and upload your own too.</p>
-          </li>
-          <li class="action-step">
-            <h3 class="action-step-heading">Create your Collages</h3>
-            <p class="action-step-text">Drag, drop, crop, re-order to your heart&rsquo;s content. And use our smart collage maker to get a head start.</p>
-          </li>
-          <li class="action-step">
-            <h3 class="action-step-heading">Send to Print</h3>
-            <p class="action-step-text">Review your order, pay, and submit for printing.</p>
-          </li>
-        </ol>
-        <div class="action-cta" id="action-cta">
-          <span class="action-cta-anchor" id="action-cta-anchor" aria-hidden="true"></span>
-          <div class="action-cta-float-wrap" id="action-cta-float-wrap">
-            <a href="https://app.pictureletters.com/account/create" class="btn btn-primary" id="cta-button">
-              <span class="btn-label">Choose Your Shapes</span>
-              <span class="btn-sublabel">From £40.00 per shape</span>
             </a>
-            <button type="button" class="cta-dismiss" id="cta-dismiss" aria-label="Unpin button">
-              <span aria-hidden="true">&times;</span>
-            </button>
+            <a class="tile" href="adventure.html">
+              <div class="tile-photo-wrap">
+                <img
+                  class="tile-photo"
+                  src="assets/tiles/adventure-640.webp"
+                  srcset="assets/tiles/adventure-400.webp 400w, assets/tiles/adventure-640.webp 640w, assets/tiles/adventure-800.webp 800w, assets/tiles/adventure-1024.webp 1024w"
+                  sizes="(max-width: 540px) 92vw, (max-width: 900px) 46vw, 32vw"
+                  width="1024"
+                  height="576"
+                  alt="A photo collage cut in the shape of a mountain, filled with pictures from the climb"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <h2 class="tile-heading">Adventure</h2>
+              <p class="tile-text">Tell the story of your journey with photos on a silhouette of the mountain you climbed, or the country you visited, or a prominent monument.</p>
+            </a>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="shapes" id="shapes" aria-labelledby="shapes-heading">
+      <h2 class="shapes-heading" id="shapes-heading">Our Shapes</h2>
+      <div class="shapes-marquee">
+        <div class="shapes-track" id="shapes-track">
+          <p class="shapes-status">Loading shapes&hellip;</p>
+        </div>
+      </div>
+      <div class="action-cta" id="action-cta">
+        <span class="action-cta-anchor" id="action-cta-anchor" aria-hidden="true"></span>
+        <div class="action-cta-float-wrap" id="action-cta-float-wrap">
+          <a href="https://app.pictureletters.com/account/create" class="btn btn-primary" id="cta-button">
+            <span class="btn-label">Choose Your Shapes</span>
+          </a>
+          <button type="button" class="cta-dismiss" id="cta-dismiss" aria-label="Unpin button">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="home-contact" aria-labelledby="home-contact-heading">
+      <div class="home-contact-card">
+        <h2 class="home-contact-heading" id="home-contact-heading">Want to discuss your project with us?</h2>
+        <p class="home-contact-text">We love helping our clients with their collages and would be thrilled to help you with yours.</p>
+        <form class="home-contact-form" id="home-contact-form" data-source="homepage">
+          <label class="home-contact-label" for="home-contact-name">Name *</label>
+          <input class="home-contact-input" id="home-contact-name" name="name" type="text" autocomplete="name" required />
+          <div class="home-contact-row">
+            <div class="home-contact-field">
+              <label class="home-contact-label" for="home-contact-email">Email *</label>
+              <input class="home-contact-input" id="home-contact-email" name="email" type="email" autocomplete="email" required />
+            </div>
+            <div class="home-contact-field">
+              <label class="home-contact-label" for="home-contact-phone">Phone number</label>
+              <input class="home-contact-input" id="home-contact-phone" name="phone" type="tel" autocomplete="tel" />
+            </div>
+          </div>
+          <label class="home-contact-label" for="home-contact-message">Message *</label>
+          <textarea class="home-contact-input home-contact-message" id="home-contact-message" name="message" rows="5" required></textarea>
+          <button class="btn home-contact-submit" type="submit">Submit</button>
+          <p class="home-contact-status" id="home-contact-status" role="status" hidden></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="about-home" aria-labelledby="about-home-heading">
+      <div class="about-home-inner">
+        <img
+          class="about-home-photo"
+          src="assets/about-mum-and-thibau.jpg?v=2"
+          width="1024"
+          height="768"
+          alt="Thibau and Claudie smiling together"
+          loading="lazy"
+          decoding="async"
+        />
+        <div class="about-home-copy">
+          <h2 class="about-home-heading" id="about-home-heading">About Picture Letters</h2>
+          <p class="about-home-text">When mum said she didn&rsquo;t want flowers at her funeral, we asked her what she&rsquo;d want instead. &ldquo;Memories from my life to make everyone smile!&rdquo; So we decided to replace the traditional tribute flower letters with collage letters. The idea quickly grew to include birthdays, weddings, and any other celebration. Now we have a wide range of shapes and customisability for every occasion!</p>
+          <a class="btn about-home-btn" href="about.html">About the Mum &amp; Son Founders</a>
         </div>
       </div>
     </section>
@@ -404,6 +301,12 @@
               <p>Clean gently with a lightly damp microfibre cloth. Do not use chemical or any abrasive cleaning products.</p>
             </div>
           </details>
+          <details class="faq-item">
+            <summary class="faq-question">Do you do partnerships?</summary>
+            <div class="faq-answer">
+              <p>We are actively looking for partners. If you believe your clients would love what we have to offer, please sign up via our <a href="become-a-partner.html">Become a Partner</a> page.</p>
+            </div>
+          </details>
         </div>
       </div>
     </section>
@@ -417,6 +320,20 @@
             <img src="assets/logo-horizontal.svg" alt="" class="footer-logo" width="180" height="38" />
           </a>
           <p class="footer-motto">Captured memories, treasured forever.</p>
+          <nav class="footer-socials" aria-label="Social media">
+            <a class="footer-social" href="https://www.instagram.com/pictureletters/" target="_blank" rel="noopener noreferrer" aria-label="Picture Letters on Instagram">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3.5" y="3.5" width="17" height="17" rx="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                <circle cx="17.15" cy="6.85" r="0.9" fill="currentColor"/>
+              </svg>
+            </a>
+            <a class="footer-social" href="https://www.facebook.com/people/Picture-Letters/61590930893067/" target="_blank" rel="noopener noreferrer" aria-label="Picture Letters on Facebook">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="currentColor" d="M14 8.7h3V5.6h-3c-2.4 0-4 1.6-4 4V12H8v3h2v6.4h3V15h2.5l.5-3H13v-1.6c0-.9.4-1.7 1-1.7z"/>
+              </svg>
+            </a>
+          </nav>
           <p class="footer-copy">&copy; 2026 Picture Letters Ltd, all rights reserved.</p>
         </div>
         <nav class="footer-nav" aria-label="Footer navigation">
@@ -438,31 +355,7 @@
     </div>
   </footer>
 
-  <div class="order-modal" id="order-modal" aria-hidden="true">
-    <div class="order-modal__backdrop" data-order-modal-close tabindex="-1"></div>
-    <div class="order-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="order-modal-heading">
-      <button type="button" class="order-modal__close" id="order-modal-close" aria-label="Close order form">
-        <span aria-hidden="true">&times;</span>
-      </button>
-      <div class="order-modal__inner">
-        <h2 class="order-modal__heading" id="order-modal-heading">Create Your Order</h2>
-        <p class="order-modal__text">We are yet to launch our app, so for the time being we will speak with you directly to get your letters created. Please use the form below to reach out to us with the letters you wish to order, and we&rsquo;ll come back to you with how we can get them to you.</p>
-        <div class="page-form-embed order-modal__form">
-          <iframe
-            class="airtable-embed airtable-dynamic-height"
-            id="order-form-embed"
-            title="Create your Picture Letters order"
-            data-src="https://airtable.com/embed/appmNgmruz2Hb4JU2/pageVyjotVc9UuWWO/form"
-            frameborder="0"
-            scrolling="no"
-            width="100%"
-            height="533"
-          ></iframe>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <script src="script.js?v=37"></script>
+  <script src="contact-form.js?v=1"></script>
+  <script src="rebuild.js?v=13"></script>
 </body>
 </html>
